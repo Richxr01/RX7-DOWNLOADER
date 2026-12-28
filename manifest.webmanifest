@@ -1,0 +1,9 @@
+{
+  "name": "RX7 DOWNLOADER",
+  "short_name": "RX7 Downloader",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100b18",
+  "theme_color": "#100b18",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

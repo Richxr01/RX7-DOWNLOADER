@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100b18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RX7 Downloader">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>RX7 DOWNLOADER</title>
+  <style>
+    :root{color-scheme:dark;--bg:#100b18;--panel:#1c1427;--purple:#8b45dc;--muted:#b9a9ca}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#28133c 0,#100b18 55%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    main{width:min(100% - 32px,520px);margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 0 36px}
+    header{display:flex;align-items:center;gap:13px;margin:12px 0 34px}.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#a75aff,#54218d);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 8px 28px #7a32c755}
+    h1{font-size:20px;letter-spacing:1.4px;margin:0}header p{color:#c4a7e2;font-size:11px;letter-spacing:2px;margin:5px 0 0}
+    .card{background:#1b1425eF;border:1px solid #59377a;border-radius:23px;padding:22px;box-shadow:0 18px 50px #0005}
+    h2{font-size:21px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 20px}
+    label{display:block;font-size:13px;font-weight:650;margin-bottom:9px}
+    input{width:100%;border:1px solid #57416c;background:#100b18;color:white;border-radius:13px;padding:16px;font-size:15px;outline:none}
+    input:focus{border-color:#b77bfa;box-shadow:0 0 0 3px #9c51e933}
+    button{width:100%;border:0;border-radius:13px;padding:16px;margin-top:13px;background:linear-gradient(100deg,#7434b7,#a44ee8);color:white;font-weight:800;font-size:15px;letter-spacing:.4px}
+    button:active{transform:scale(.99)}.platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .platform{background:#281b37;border:1px solid #49305f;border-radius:14px;padding:14px;text-align:center;color:#e8d9f7;font-weight:650}
+    #result{display:none;margin-top:18px;background:#251a32;border:1px solid #644187;padding:15px;border-radius:14px;font-size:14px;line-height:1.5}
+    #result a{color:#d6adff;overflow-wrap:anywhere}.hint{color:#c5b4d5;font-size:12px;line-height:1.5;margin:18px 2px 0}
+    footer{text-align:center;color:#8f7da1;font-size:11px;margin-top:25px}
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="logo">RX7</div><div><h1>RX7 DOWNLOADER</h1><p>VIDEO TOOLKIT · iPHONE</p></div></header>
+  <section class="card">
+    <h2>Guarda tus videos</h2>
+    <p class="sub">Pega un enlace de Instagram o TikTok para identificar la plataforma y abrir el contenido original.</p>
+    <form id="form">
+      <label for="url">ENLACE DEL VIDEO</label>
+      <input id="url" type="url" inputmode="url" autocomplete="url" placeholder="https://..." required>
+      <button type="submit">PROCESAR ENLACE</button>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+    <div class="platforms"><div class="platform">◎ Instagram</div><div class="platform">♪ TikTok</div></div>
+    <p class="hint">Esta versión inicial no descarga archivos ni elimina marcas de agua. Solo reconoce enlaces y abre el contenido original. La descarga se añadirá mediante una integración autorizada.</p>
+  </section>
+  <footer>RX7 DOWNLOADER · Versión inicial</footer>
+</main>
+<script>
+const form=document.querySelector('#form'), input=document.querySelector('#url'), result=document.querySelector('#result');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let u;
+  try{u=new URL(input.value.trim())}catch{result.style.display='block';result.textContent='Escribe un enlace válido.';return}
+  const host=u.hostname.toLowerCase().replace(/^www\./,'');
+  let platform='';
+  if(host==='instagram.com'||host.endsWith('.instagram.com')) platform='Instagram';
+  else if(host==='tiktok.com'||host.endsWith('.tiktok.com')) platform='TikTok';
+  else {result.style.display='block';result.textContent='Este enlace no parece ser de Instagram o TikTok.';return}
+  result.style.display='block';
+  result.innerHTML='';
+  const strong=document.createElement('strong');strong.textContent='Plataforma detectada: '+platform;
+  const p=document.createElement('p');p.textContent='Abre el enlace original para verlo. La descarga automática aún no está conectada.';
+  const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir video en '+platform;
+  result.append(strong,p,a);
+});
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
